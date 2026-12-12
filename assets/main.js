@@ -177,7 +177,7 @@
       let v = esc(val);
       const m = rush && val.match(/^(.*?)\s*(\(.*\))$/);
       if (m) v = `${esc(m[1])}<small>${esc(m[2])}</small>`;
-      return `<li class="${rush ? 'rush' : ''}"><span class="box__name">${rush ? FLAME : ''}${esc(name)}${note ? `<small>${esc(note)}</small>` : ''}</span><span class="box__val">${v}</span></li>`;
+      return `<li class="${rush ? 'rush' : ''}"><span class="rc__n">${rush ? FLAME : ''}[${esc(name)}]</span><span class="rc__d">${esc(note)}</span><span class="rc__v">${v}</span></li>`;
     }).join('');
   };
   fillPrice(`메인 키비주얼 | | 30만원~\n포스터 | 단독 1종 | 20만원~\n응용 디자인 | 1건당 · 행사 제작물 바리에이션 | 3만원~\n발표자료 | 1장당 · 템플릿 별도 10만원 | 1.5만원~\n제안서 · 그 밖에 뭐든 | | 얘기해 보기\n! 급한 불 끄기 | 당일·익일 | 전체 금액 +20% (최소 5만원)`);
@@ -185,6 +185,7 @@
 
   /* 7 푸터 */
   $('#year').textContent = new Date().getFullYear();
+  $('#priceYear').textContent = new Date().getFullYear();
   const copyBtn = $('#copyLink');
   copyBtn.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText('https://matchstick.kr'); } catch (e) {

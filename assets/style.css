@@ -95,20 +95,32 @@ ul { list-style: none; }
 .price { padding: var(--pad) 0; }
 .price__top { display: flex; align-items: baseline; justify-content: space-between; }
 .price__note { font-size: 14px; color: var(--brown); }
-.box { width: 576px; margin: 32px auto 0; background: var(--red); border-radius: 6px; padding: 12px; }
-.box__in { background: var(--paper); border-radius: 3px; outline: 1.5px solid var(--red); outline-offset: -8px; padding: 32px 40px 28px; text-align: center; }
-.box__title { font-family: var(--serif); font-weight: 700; font-size: 24px; letter-spacing: .04em; padding-bottom: 14px; border-bottom: 1.5px solid var(--red); }
-.box__list { text-align: left; }
-.box__list li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.4; }
-.box__list li:last-child { border-bottom: 0; }
-.box__name small { font-size: 13px; color: var(--brown); margin-left: 6px; }
-.box__val { font-weight: 600; white-space: nowrap; text-align: right; }
-.box__val small { display: block; font-size: 12px; font-weight: 400; color: var(--brown); }
-.box__list .rush .box__name { font-weight: 700; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
-.box__list .rush .box__name small { margin-left: 0; }
-.box__list .rush .box__val { font-weight: 700; }
-.flame { width: 14px; height: 16px; flex: none; align-self: center; }
-.box__foot { margin-top: 16px; font-size: 13px; line-height: 1.6; color: var(--brown); }
+@font-face { font-family: 'Galmuri'; src: url(/assets/fonts/Galmuri11.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Galmuri'; src: url(/assets/fonts/Galmuri11-Bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+.rc { --z: 10px; width: 560px; margin: 40px auto 0; background: #EDE5D9; padding: 40px 48px 44px; filter: drop-shadow(0 6px 10px rgba(26, 23, 20, .12));
+  -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--z)) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--z)) 51% repeat-x;
+  mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--z)) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--z)) 51% repeat-x; }
+.rc__hd { display: flex; justify-content: space-between; font-weight: 800; font-size: 20px; line-height: 1.15; }
+.rc__hd > span:last-child { text-align: right; }
+.rc__dot { border: 0; border-top: 2px dotted var(--ink); margin: 20px 0; }
+.rc__dot--tight { margin-bottom: 0; }
+.rc__ttl { text-align: center; margin-top: 28px; }
+.rc__ttl b { display: block; font-size: 32px; font-weight: 800; letter-spacing: -.02em; }
+.rc__stamp { display: inline-flex; align-items: center; gap: 24px; font-family: 'Galmuri', monospace; font-size: 36px; margin-top: 8px; }
+.rc__stamp i { font-style: normal; font-weight: 700; color: var(--paper); position: relative; z-index: 0; padding: 8px 32px; transform: rotate(-6deg); }
+.rc__stamp i::before { content: ''; position: absolute; inset: 0; background: var(--red); border-radius: 50%; z-index: -1; }
+.rc__sub { font-family: 'Galmuri', monospace; font-size: 14px; text-align: center; margin-top: 16px; }
+.rc__list { font-family: 'Galmuri', monospace; font-size: 16px; }
+.rc__list li { display: grid; grid-template-columns: 1fr auto; align-items: end; row-gap: 6px; column-gap: 16px; padding: 14px 0; border-bottom: 2px dotted var(--ink); }
+.rc__n { grid-column: 1 / 3; }
+.rc__d { color: var(--brown); font-size: 13px; padding-left: 16px; }
+.rc__v { font-weight: 700; text-align: right; white-space: nowrap; }
+.rc__v small { display: block; font-size: 12px; font-weight: 400; color: var(--brown); }
+.rc__list .rush .rc__n { font-weight: 700; }
+.rc__list .rush .flame { width: 12px; height: 14px; vertical-align: -1px; margin-right: 6px; }
+.rc__ft { font-family: 'Galmuri', monospace; font-size: 13px; line-height: 1.7; text-align: center; margin-top: 22px; }
+.rc__bar { width: 240px; height: 44px; margin: 26px auto 10px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 13px); }
+.rc__logo { height: 22px; width: auto; margin: 0 auto; }
 
 /* 6 의뢰 */
 .ask { background: var(--ink); color: var(--paper); padding: var(--pad) 0; }
@@ -180,13 +192,15 @@ ul { list-style: none; }
 
   .price__top { flex-direction: column; gap: 8px; }
   .price__note { font-size: 13px; }
-  .box { width: 100%; max-width: 320px; padding: 8px; }
-  .box__in { padding: 24px 16px 20px; outline-offset: -6px; }
-  .box__title { font-size: 20px; }
-  .box__list li { font-size: 14px; flex-wrap: wrap; gap: 4px 12px; padding: 10px 0; }
-  .box__name small { display: block; margin: 2px 0 0; font-size: 12px; }
-  .box__val small { font-size: 11px; }
-  .box__foot { font-size: 12px; }
+  .rc { width: 100%; padding: 32px 20px 36px; margin-top: 28px; }
+  .rc__hd { font-size: 16px; }
+  .rc__ttl b { font-size: 24px; }
+  .rc__stamp { font-size: 26px; gap: 14px; }
+  .rc__stamp i { padding: 6px 22px; }
+  .rc__sub { font-size: 12px; }
+  .rc__list { font-size: 14px; }
+  .rc__d { font-size: 12px; padding-left: 10px; }
+  .rc__ft { font-size: 12px; }
 
   .ask__label { font-size: 13px; }
   .ask__head { margin-top: 12px; font-size: 40px; }
