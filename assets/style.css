@@ -51,8 +51,8 @@ ul { list-style: none; }
 .btn-ask:hover { background: var(--ink); color: #fff; }
 
 /* 2 히어로 */
-.hero { background: var(--ink); }
-.hero img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; max-height: 80vh; margin: 0 auto; }
+.hero picture { display: block; max-width: 960px; margin: 0 auto; }
+.hero img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
 
 /* 3 소개 */
 .intro { padding: 48px 0; }
@@ -155,7 +155,7 @@ ul { list-style: none; }
   .menu__nav a { font-size: 14px; padding: 12px 0; }
   .btn-ask { width: 56px; height: 32px; font-size: 13px !important; }
 
-  .hero img { aspect-ratio: 1 / 1; max-height: none; }
+  .hero img { aspect-ratio: 1 / 1; }
 
   .intro { padding: 32px 0; }
   .intro__head { font-size: 28px; }
