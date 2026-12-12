@@ -33,13 +33,43 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   ['work', 'price', 'ask'].forEach((id) => io.observe(document.getElementById(id)));
 
-  /* 2 히어로: 방문할 때마다 무작위 1장 */
+  /* 2 히어로: 무작위로 시작해서 8초마다 천천히 바뀜 (마우스 올리면 멈춤) */
+  const HERO_MS = 8000;
   getJSON('/assets/hero.json').then((nums) => {
     if (!nums.length) return;
-    const n = nums[Math.floor(Math.random() * nums.length)];
     const pic = $('#hero');
-    pic.querySelector('source').srcset = `/assets/hero/mobile-${n}.jpg`;
-    pic.querySelector('img').src = `/assets/hero/pc-${n}.jpg`;
+    const base = pic.querySelector('img');
+    const next = $('#heroNext');
+    const btn = $('#heroPause');
+    const mq = window.matchMedia('(max-width: 600px)');
+    const src = (n) => (mq.matches ? `/assets/hero/mobile-${n}.jpg` : `/assets/hero/pc-${n}.jpg`);
+    let i = Math.floor(Math.random() * nums.length);
+    const setBase = () => {
+      pic.querySelector('source').srcset = `/assets/hero/mobile-${nums[i]}.jpg`;
+      base.src = `/assets/hero/pc-${nums[i]}.jpg`;
+    };
+    setBase();
+    if (nums.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    nums.forEach((n) => { const im = new Image(); im.src = src(n); }); // 미리 불러두기
+    let paused = false, hover = false;
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      paused = !paused;
+      btn.textContent = paused ? '▶' : '❚❚';
+      btn.setAttribute('aria-label', paused ? '이미지 넘김 다시 시작' : '이미지 넘김 멈추기');
+    });
+    const hero = pic.parentElement;
+    hero.addEventListener('mouseenter', () => { hover = true; });
+    hero.addEventListener('mouseleave', () => { hover = false; });
+    setInterval(() => {
+      if (paused || hover || document.hidden) return;
+      i = (i + 1) % nums.length;
+      next.onload = () => {
+        next.classList.add('is-in');
+        setTimeout(() => { setBase(); next.classList.remove('is-in'); }, 1300);
+      };
+      next.src = src(nums[i]);
+    }, HERO_MS);
   }).catch(() => {});
 
   /* 3 소개: intro.txt 세 줄, {연차} 자동 계산 */
