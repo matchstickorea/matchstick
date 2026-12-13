@@ -80,6 +80,11 @@ def hero():
                 save(ImageOps.fit(to_rgb(Image.open(p)), (1920, 960), Image.LANCZOS), out / f'pc-{n}.jpg', 80)
                 save(ImageOps.fit(to_rgb(Image.open(mob)), (720, 720), Image.LANCZOS), out / f'mobile-{n}.jpg', 80)
                 nums.append(n)
+    if out.exists():
+        keep = {f'{k}-{n}.jpg' for n in nums for k in ('pc', 'mobile')}
+        for old in out.iterdir():
+            if old.name not in keep:
+                old.unlink()
     (ROOT / 'assets' / 'hero.json').write_text(json.dumps(sorted(nums)), encoding='utf-8')
     return len(nums)
 

@@ -33,8 +33,8 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   ['work', 'price', 'ask'].forEach((id) => io.observe(document.getElementById(id)));
 
-  /* 2 히어로: 무작위로 시작해서 8초마다 천천히 바뀜 (마우스 올리면 멈춤) */
-  const HERO_MS = 8000;
+  /* 2 히어로: 첫 번호부터 시작해서 10초마다 천천히 바뀜 (마우스 올리면 멈춤) */
+  const HERO_MS = 10000;
   getJSON('/assets/hero.json').then((nums) => {
     if (!nums.length) return;
     const pic = $('#hero');
@@ -43,7 +43,7 @@
     const btn = $('#heroPause');
     const mq = window.matchMedia('(max-width: 600px)');
     const src = (n) => (mq.matches ? `/assets/hero/mobile-${n}.jpg` : `/assets/hero/pc-${n}.jpg`);
-    let i = Math.floor(Math.random() * nums.length);
+    let i = 0;
     const setBase = () => {
       pic.querySelector('source').srcset = `/assets/hero/mobile-${nums[i]}.jpg`;
       base.src = `/assets/hero/pc-${nums[i]}.jpg`;
