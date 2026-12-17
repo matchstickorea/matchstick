@@ -33,7 +33,7 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   ['work', 'price', 'ask'].forEach((id) => io.observe(document.getElementById(id)));
 
-  /* 2 히어로: 첫 번호부터 시작해서 5초마다 천천히 바뀜 (마우스 올리면 멈춤) */
+  /* 2 히어로: 첫 번호부터 시작해서 5초마다 천천히 바뀜  */
   const HERO_MS = 5000;
   getJSON('/assets/hero.json').then((nums) => {
     if (!nums.length) return;
@@ -51,18 +51,15 @@
     setBase();
     if (nums.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     nums.forEach((n) => { const im = new Image(); im.src = src(n); }); // 미리 불러두기
-    let paused = false, hover = false;
+    let paused = false;
     btn.hidden = false;
     btn.addEventListener('click', () => {
       paused = !paused;
       btn.textContent = paused ? '▶' : '❚❚';
       btn.setAttribute('aria-label', paused ? '이미지 넘김 다시 시작' : '이미지 넘김 멈추기');
     });
-    const hero = pic.parentElement;
-    hero.addEventListener('mouseenter', () => { hover = true; });
-    hero.addEventListener('mouseleave', () => { hover = false; });
     setInterval(() => {
-      if (paused || hover || document.hidden) return;
+      if (paused || document.hidden) return;
       i = (i + 1) % nums.length;
       next.onload = () => {
         next.classList.add('is-in');
