@@ -118,6 +118,9 @@ ul { list-style: none; }
 .rc__v small { display: block; font-size: 12px; font-weight: 400; color: var(--brown); }
 .rc__list .rush .rc__n { font-weight: 700; }
 .rc__list .rush .flame { width: 12px; height: 14px; vertical-align: -1px; margin-right: 6px; }
+.rc__flow { font-family: 'Galmuri', monospace; font-size: 13px; line-height: 1.6; display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 8px; padding: 18px 0; border-bottom: 2px dotted var(--ink); }
+.rc__flow dt { font-weight: 700; }
+.rc__flow dd { margin: 0; word-break: keep-all; }
 .rc__ft { font-family: 'Galmuri', monospace; font-size: 13px; line-height: 1.7; text-align: center; margin-top: 22px; }
 .rc__bar { width: 240px; height: 44px; margin: 26px auto 10px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 13px); }
 .rc__logo { height: 22px; width: auto; margin: 0 auto; }
@@ -201,6 +204,7 @@ ul { list-style: none; }
   .rc__list { font-size: 14px; }
   .rc__d { font-size: 12px; padding-left: 10px; }
   .rc__ft { font-size: 12px; }
+  .rc__flow { font-size: 12px; column-gap: 10px; }
 
   .ask__label { font-size: 13px; }
   .ask__head { margin-top: 12px; font-size: 40px; }
