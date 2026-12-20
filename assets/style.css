@@ -44,8 +44,8 @@ ul { list-style: none; }
 
 /* 1 메뉴 */
 .menu { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--line); transition: transform .25s ease; }
-.menu__in { height: 64px; display: flex; align-items: center; justify-content: space-between; }
-.menu__logo img { height: 24px; width: auto; }
+.menu__in { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+.menu__logo img { height: 34px; width: auto; }
 .menu__nav { display: flex; align-items: center; gap: 32px; }
 .menu__nav a { text-decoration: none; font-weight: 500; font-size: 15px; padding: 6px 0; border-bottom: 2px solid transparent; }
 .menu__nav a:not(.btn-ask):hover { border-bottom-color: var(--red); }
@@ -170,9 +170,9 @@ ul { list-style: none; }
   .marquee__item { font-size: 20px; padding-right: 32px; }
   .marquee__sep { padding-right: 32px; }
 
-  .menu__in { height: 56px; }
+  .menu__in { height: 60px; }
   .menu.is-hidden { transform: translateY(-100%); }
-  .menu__logo img { height: 20px; max-width: 168px; }
+  .menu__logo img { height: 26px; max-width: 200px; }
   .menu__nav { gap: 16px; }
   .menu__nav a { font-size: 14px; padding: 12px 0; }
   .btn-ask { width: 56px; height: 32px; font-size: 13px !important; }
